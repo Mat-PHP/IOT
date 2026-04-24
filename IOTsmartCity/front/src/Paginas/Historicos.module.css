@@ -1,0 +1,95 @@
+.table-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.table-ambientes {
+    width: 80%;
+    border-collapse: collapse;
+    background: var(--cinza-claro); /* fundo urbano */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* sombra moderna */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Cabeçalho */
+.table-ambientes th {
+    background-color: var(--azul-escuro); /* tecnologia */
+    color: var(--texto-claro);
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+
+/* Linhas */
+.table-ambientes td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    font-size: 15px;
+    color: var(--texto-escuro);
+}
+
+/* Alternância de linhas */
+.table-ambientes tr:nth-child(even) {
+    background-color: var(--azul-claro); /* conectividade */
+}
+
+/* Hover interativo */
+.table-ambientes tr:hover {
+    color: var(--texto-claro);
+
+}
+
+.table-container {
+    width: 100%;
+    padding: 0 20px;
+    margin-top: 30px;
+    overflow-x: auto; /* IMPORTANTE para mobile */
+}
+
+.table-ambientes {
+    width: 100%;
+    min-width: 600px; /* Impede a tabela de esmagar o texto */
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-ambientes th {
+    background-color: var(--azul-escuro);
+    color: var(--texto-claro);
+    padding: 15px;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.table-ambientes td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+    color: var(--texto-escuro);
+}
+
+.table-ambientes tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.table-ambientes tr:hover {
+    background-color: var(--azul-claro);
+    color: white;
+    cursor: pointer;
+}
+
+/* Ajuste fino para telas muito pequenas */
+@media (max-width: 600px) {
+    .table-container {
+        padding: 0 10px;
+    }
+}

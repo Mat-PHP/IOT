@@ -1,0 +1,67 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.formulario {
+    background: var(--azul-escuro);
+    padding: 40px 35px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px; /* Reduzi um pouco para telas médias */
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 6px 18px rgba(142, 146, 201, 0.4);
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    color: var(--azul-claro);
+    font-weight: 700;
+}
+
+label {
+    font-size: 1rem;
+    color: var(--texto-claro);
+    font-weight: 600;
+}
+
+input {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 2px solid var(--azul-medio);
+    background: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.botao {
+    margin-top: 10px;
+    padding: 14px;
+    background: var(--roxo-medio);
+    color: var(--texto-claro);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+/* RESPONSIVIDADE LOGIN */
+@media (max-width: 480px) {
+    .formulario {
+        padding: 25px 20px;
+        gap: 15px;
+    }
+    .titulo {
+        font-size: 1.5rem;
+    }
+}

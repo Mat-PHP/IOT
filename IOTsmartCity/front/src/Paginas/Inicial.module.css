@@ -1,0 +1,6 @@
+/* Inicial.module.css */
+.corpo {
+  flex: 1;
+  padding: 20px;
+  display: block; /* deixa o conteúdo fluir naturalmente */
+}

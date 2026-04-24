@@ -1,0 +1,70 @@
+.header {
+    background: var(--azul-escuro);
+    color: var(--texto-claro);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    height: 70px;
+}
+
+/* Garante a centralização perfeita do logo */
+.sideSpace, .right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.right {
+    justify-content: flex-end;
+}
+
+.center {
+    flex: 2; /* Dá mais espaço para o centro */
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    height: 50px;
+    width: auto;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.btnSair {
+    background: var(--azul-medio);
+    color: var(--texto-claro);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+
+.btnSair:hover {
+    background: #c0392b; /* Vermelho suave para indicar saída */
+    color: white;
+}
+
+/* Ajustes para Celular */
+@media (max-width: 480px) {
+    .header {
+        padding: 5px 15px;
+        height: 60px;
+    }
+
+    .logo {
+        height: 40px;
+    }
+
+    .btnSair {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+}

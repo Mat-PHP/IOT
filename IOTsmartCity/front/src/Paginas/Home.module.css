@@ -1,0 +1,86 @@
+.intro {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+  color: var(--texto-escuro);
+}
+
+.titulo {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: var(--azul-escuro);
+}
+
+.texto {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+._gridHighlights_jbt9e_39 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas no PC */
+    gap: 20px;
+    padding: 10px;
+}
+
+.card {
+  background: var(--cinza-claro);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.cardTitulo {
+  font-size: 18px;
+  color: var(--azul-medio);
+  margin-bottom: 8px;
+}
+
+.cardTexto {
+  font-size: 15px;
+  color: var(--texto-escuro);
+}
+/* Estilo do Link para ele se comportar como um botão */
+.cardLink {
+    text-decoration: none; /* Remove o sublinhado azul */
+    color: inherit; /* Mantém a cor do texto */
+    display: block;
+}
+
+.cardLink:hover {
+  transform: translateY(-5px); /* O card "sobe" um pouquinho ao passar o mouse */
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    cursor: pointer; /* Faz aparecer a mãozinha de clique */
+    transition: transform 0.2s, border 0.2s;
+    border: 2px solid transparent;
+    height: 100%;
+}
+
+.cardLink:hover .card {
+  border-color: var(--azul-medio); /* Cria uma borda azul no hover */
+  background: #ffffff; /* Fundo brilha um pouco mais */
+}
+
+/* Efeito ao passar o mouse ou tocar */
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--azul-medio);
+}
+
+/* RESPONSIVIDADE: O segredo para o celular */
+@media (max-width: 768px) {
+    ._gridHighlights_jbt9e_39 {
+        grid-template-columns: 1fr; /* No celular, vira 1 coluna só (um embaixo do outro) */
+    }
+    
+    .card {
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,8 @@
+.rodape {
+    background: var(--azul-escuro);
+    color: var(--texto-claro);
+    padding: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: auto; /* Garante que fique no fim */
+}

@@ -1,0 +1,31 @@
+.table-container {
+    width: 100%;
+    margin-top: 20px;
+    overflow-x: auto; /* Permite rolar para o lado no celular */
+    padding: 0 10px;
+}
+
+.table-ambientes {
+    width: 100%;
+    min-width: 550px; /* Força a tabela a manter um tamanho mínimo */
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-ambientes th {
+    background-color: var(--azul-escuro);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.table-ambientes td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.table-ambientes tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
