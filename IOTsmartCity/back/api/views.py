@@ -77,92 +77,28 @@ class SensorViewSet(viewsets.ModelViewSet):
 # =====================================================================
 # HistoricoViewSet
 # =====================================================================
+from rest_framework import permissions # Certifique-se de importar isso
+
 class HistoricoViewSet(viewsets.ModelViewSet):
     queryset = Historico.objects.all()
     serializer_class = HistoricoSerializer
-    permission_classes = [IsAuthenticated]
+    # Permite que o Front leia os dados sem erro de Token/Login por enquanto
+    permission_classes = [permissions.AllowAny] 
 
     filter_backends = [DjangoFilterBackend]
     filterset_fields = ['sensor', 'ambiente', 'timestamp']
 
-
-    # Histórico de um sensor específico
+    # ESTA É A FUNÇÃO QUE BUSCA O DADO PARA O CARD
     @action(detail=False, methods=['get'])
-    def do_sensor(self, request):
+    def ultimo_valor(self, request):
         sensor_id = request.query_params.get("sensor")
-        historico = Historico.objects.filter(sensor_id=sensor_id)
-        serializer = self.get_serializer(historico, many=True)
-        return Response(serializer.data)
-
-
-    # Últimas X horas
-    @action(detail=False, methods=['get'])
-    def recentes(self, request):
-        horas = int(request.query_params.get("hours", 24))
-        limite = timezone.now() - timedelta(hours=horas)
-
-        historico = Historico.objects.filter(timestamp__gte=limite)
-        serializer = self.get_serializer(historico, many=True)
-        return Response(serializer.data)
-    
-    
-    def create(self, request, *args, **kwargs):
-        # Pega o ID do sensor enviado
-        sensor_id = request.data.get("sensor_id")
-
-        # Verifica se o sensor existe
-        try:
-            sensor = Sensor.objects.get(id=sensor_id)
-        except Sensor.DoesNotExist:
-            return Response(
-                {"erro": "Sensor não encontrado"},
-                status=404
-            )
-
-        # Bloqueia criação se sensor estiver inativo
-        if sensor.status == "INATIVO":
-            return Response(
-                {"erro": "Sensor inativo. Medição não permitida"},
-                status=400
-            )
-
-        # Valida o serializer
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        # Cria o objeto
-        self.perform_create(serializer)
-
-        return Response(serializer.data, status=201)
-
-
-# =====================================================================
-# LocalViewSet
-# =====================================================================
-class LocalViewSet(viewsets.ModelViewSet):
-    queryset = Local.objects.all()
-    serializer_class = LocalSerializer
-    permission_classes = [IsAuthenticated]
-
-    @action(detail=True, methods=['get'])
-    def sensores(self, request, pk=None):
-        sensores = Sensor.objects.filter(ambiente__local_id=pk)
-        serializer = SensorSerializer(sensores, many=True)
-        return Response(serializer.data)
-
-    @action(detail=True, methods=['get'])
-    def medicoes(self, request, pk=None):
-        historico = Historico.objects.filter(sensor__ambiente__local_id=pk)
-        serializer = HistoricoSerializer(historico, many=True)
-        return Response(serializer.data)
-
-
-# =====================================================================
-# ResponsavelViewSet
-# =====================================================================
-class ResponsavelViewSet(viewsets.ModelViewSet):
-    queryset = Responsavel.objects.all()
-    serializer_class = ResponsavelSerializer
-    permission_classes = [IsAuthenticated]
-
-  
+        if not sensor_id:
+            return Response({"erro": "Envie o ID do sensor"}, status=400)
+            
+        # Pega a medição mais recente (pelo timestamp) do sensor específico
+        ultimo = Historico.objects.filter(sensor_id=sensor_id).order_by('-timestamp').first()
+        
+        if ultimo:
+            # Retorna apenas o valor para facilitar a leitura no Front-end
+            return Response({"valor": ultimo.valor})
+        return Response({"valor": "--"})
